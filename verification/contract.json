@@ -1,0 +1,8 @@
+{
+  "scope": "网页 `<input type=\"file\">` 多选与单选文件约束校验器，验证文件数限制与总字节上限并防范未授权空选择。",
+  "domain": "多选标志、选中数量与总字节大小共 48 组网页文件选择验证。",
+  "mutant": [
+    "    if !multiple && file_count > 1 {",
+    "    if false {"
+  ]
+}
