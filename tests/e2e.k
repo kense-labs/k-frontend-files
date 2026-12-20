@@ -11,5 +11,12 @@ fn main() {
 
     let big = frontend_files::choose_file(true, 1, 5000, 4096);
     assert(!big.ok && big.rc == 3);
+    assert(frontend_files::files_diagnostic(0) == "ok");
+    assert(frontend_files::files_diagnostic(1) == "no_file_selected_or_invalid");
+    assert(frontend_files::files_diagnostic(2) == "multiple_files_not_allowed");
+    assert(frontend_files::files_diagnostic(3) == "upload_size_limit_exceeded");
+    assert(frontend_files::files_diagnostic(99) == "unknown_error");
+    let cov_r_1 = frontend_files::choose_file(true, 0, 2048, 4096);
+    assert(!cov_r_1.ok && cov_r_1.rc == 1);
     print("E2E OK");
 }
