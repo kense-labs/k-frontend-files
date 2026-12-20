@@ -1,7 +1,7 @@
 namespace frontend_files;
 
 import std;
-import .internal.core;
+import .internal.frontend_files_core;
 
 struct FileSelectResult {
     ok:             bool = false,
@@ -24,7 +24,7 @@ fn choose_file(multiple: bool, file_count: i64, total_bytes: i64, max_bytes: i64
     if !multiple && file_count > 1 {
         return FileSelectResult { ok: false, rc: 2, .. };
     }
-    if !core::total_within(total_bytes, max_bytes) {
+    if !frontend_files_core::total_within(total_bytes, max_bytes) {
         return FileSelectResult { ok: false, rc: 3, .. };
     }
     return FileSelectResult { ok: true, rc: 0, accepted_files: file_count };
