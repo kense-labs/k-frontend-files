@@ -1,6 +1,6 @@
 # k-frontend-files
 
-K1356 · 网页文件选择 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1356 · 网页文件选择 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 网页 `<input type="file">` 多选与单选文件约束校验器，验证文件数限制与总字节上限并防范未授权空选择。
 
@@ -11,7 +11,7 @@ K1356 · 网页文件选择 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import frontend_files;`：
 
 ```sh
-k add kense-labs/k-frontend-files --version "^0.1.0"
+k add kense-labs/k-frontend-files --version "^0.1.1"
 k lock
 k audit
 ```
