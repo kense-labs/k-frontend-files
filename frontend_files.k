@@ -9,7 +9,7 @@ struct FileSelectResult {
     accepted_files: i64  = 0,
 }
 
-fn files_diagnostic(rc: i64) -> const u8[:] {
+inline fn files_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "no_file_selected_or_invalid"; }
     if rc == 2 { return "multiple_files_not_allowed"; }
@@ -17,7 +17,7 @@ fn files_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn choose_file(multiple: bool, file_count: i64, total_bytes: i64, max_bytes: i64) -> FileSelectResult {
+inline fn choose_file(multiple: bool, file_count: i64, total_bytes: i64, max_bytes: i64) -> FileSelectResult {
     if file_count <= 0 || max_bytes <= 0 || total_bytes < 0 {
         return FileSelectResult { ok: false, rc: 1, .. };
     }
